@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김서연 | 프론트엔드 개발자 포트폴리오</title>
+    
+    <!-- Google Fonts: Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#6366f1', // Indigo
+                        secondary: '#ec4899', // Pink
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* 커스텀 애니메이션 */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 스크롤바 커스텀 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c7c7c7; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a0a0a0; 
+        }
+        
+        /* 텍스트 드래그 색상 */
+        ::selection {
+            background: #6366f1;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 min-h-screen text-slate-800 font-sans selection:bg-indigo-500 selection:text-white">
+
+    <!-- 배경 장식 요소 (Blobs) -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob"></div>
+        <div class="absolute top-[-10%] right-[-10%] w-96 h-96 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-2000"></div>
+        <div class="absolute -bottom-32 left-20 w-96 h-96 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-50 animate-blob animation-delay-4000"></div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
+        
+        <!-- 1. 프로필 헤더 섹션 -->
+        <header class="bg-white/80 backdrop-blur-md rounded-3xl shadow-lg p-8 mb-8 text-center fade-in-up border border-white/50">
+            <div class="relative w-32 h-32 mx-auto mb-6 group">
+                <!-- 프로필 이미지 (DiceBear API 사용) -->
+                <img src="https://api.dicebear.com/9.x/avataaars/svg?seed=Seoyeon&backgroundColor=c0aede" 
+                     alt="김서연 프로필 사진" 
+                     class="w-full h-full rounded-full object-cover shadow-md ring-4 ring-white transition-transform duration-300 transform group-hover:scale-105">
+                <div class="absolute bottom-1 right-1 bg-green-400 w-5 h-5 rounded-full border-4 border-white" title="구직 중 / 작업 가능"></div>
+            </div>
+            
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">김서연 (Kim Seoyeon)</h1>
+            <p class="text-indigo-600 font-semibold text-lg mb-4">Frontend Developer</p>
+            <p class="text-gray-600 max-w-xl mx-auto leading-relaxed">
+                "사용자 경험을 최우선으로 생각하는 3년차 프론트엔드 개발자입니다."
+            </p>
+            
+            <!-- 소셜 링크 아이콘 (모바일 대응) -->
+            <div class="flex justify-center gap-4 mt-6">
+                <a href="https://github.com" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-gray-700 hover:bg-gray-800 hover:text-white transition-colors duration-300">
+                    <i class="fab fa-github text-xl"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-50 text-blue-600 hover:bg-blue-600 hover:text-white transition-colors duration-300">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                </a>
+                <a href="#" target="_blank" class="w-10 h-10 flex items-center justify-center rounded-full bg-green-50 text-green-600 hover:bg-green-600 hover:text-white transition-colors duration-300">
+                    <i class="fas fa-blog text-xl"></i>
+                </a>
+                <button onclick="copyEmail()" class="w-10 h-10 flex items-center justify-center rounded-full bg-purple-50 text-purple-600 hover:bg-purple-600 hover:text-white transition-colors duration-300" title="이메일 복사">
+                    <i class="fas fa-envelope text-xl"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. 자기소개 섹션 -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl shadow-lg p-8 mb-8 fade-in-up delay-100 border border-white/50 hover:shadow-xl transition-shadow duration-300">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="bg-indigo-100 text-indigo-600 w-8 h-8 rounded-lg flex items-center justify-center mr-3 text-sm">
+                    <i class="fas fa-user"></i>
+                </span>
+                About Me
+            </h2>
+            <div class="text-gray-600 leading-7 space-y-4">
+                <p>
+                    안녕하세요! 3년차 프론트엔드 개발자 <strong>김서연</strong>입니다.<br>
+                    사용자가 직관적으로 사용할 수 있는 인터페이스를 만드는 것에 열정을 가지고 있습니다. 
+                    단순히 코드를 작성하는 것을 넘어, 사용자의 문제를 해결하고 비즈니스 가치를 창출하는 것에 집중합니다.
+                </p>
+                <p>
+                    최신 웹 기술 트렌드에 민감하며, React 생태계를 기반으로 빠르고 아름다운 웹 애플리케이션을 개발하는 것을 즐깁니다. 
+                    팀원들과의 원활한 소통을 중요하게 생각하며, 함께 성장하는 개발 문화를 지향합니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. 기술 스택 섹션 -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl shadow-lg p-8 mb-8 fade-in-up delay-200 border border-white/50 hover:shadow-xl transition-shadow duration-300">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-pink-100 text-pink-600 w-8 h-8 rounded-lg flex items-center justify-center mr-3 text-sm">
+                    <i class="fas fa-code"></i>
+                </span>
+                Tech Stack
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Frontend -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">Frontend Core</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-sm font-medium border border-blue-100">React</span>
+                        <span class="px-3 py-1 bg-gray-50 text-gray-800 rounded-full text-sm font-medium border border-gray-200">Next.js</span>
+                        <span class="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-200">TypeScript</span>
+                        <span class="px-3 py-1 bg-green-50 text-green-600 rounded-full text-sm font-medium border border-green-200">Vue.js</span>
+                    </div>
+                </div>
+
+                <!-- Styling -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">Styling</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-pink-50 text-pink-600 rounded-full text-sm font-medium border border-pink-100">Sass</span>
+                        <span class="px-3 py-1 bg-cyan-50 text-cyan-600 rounded-full text-sm font-medium border border-cyan-100">Tailwind CSS</span>
+                        <span class="px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-sm font-medium border border-purple-100">Styled-components</span>
+                        <span class="px-3 py-1 bg-orange-50 text-orange-600 rounded-full text-sm font-medium border border-orange-100">CSS3</span>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">Dev Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-red-50 text-red-600 rounded-full text-sm font-medium border border-red-100">Git</span>
+                        <span class="px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-sm font-medium border border-purple-100">Figma</span>
+                        <span class="px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-sm font-medium border border-blue-100">Webpack</span>
+                        <span class="px-3 py-1 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium border border-yellow-100">Vite</span>
+                    </div>
+                </div>
+
+                <!-- Others -->
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">Backend / Others</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-50 text-gray-600 rounded-full text-sm font-medium border border-gray-200">REST API</span>
+                        <span class="px-3 py-1 bg-pink-50 text-pink-600 rounded-full text-sm font-medium border border-pink-100">GraphQL</span>
+                        <span class="px-3 py-1 bg-yellow-50 text-yellow-600 rounded-full text-sm font-medium border border-yellow-100">Firebase</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 프로젝트 경험 섹션 -->
+        <section class="bg-white/80 backdrop-blur-md rounded-3xl shadow-lg p-8 mb-8 fade-in-up delay-300 border border-white/50 hover:shadow-xl transition-shadow duration-300">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="bg-purple-100 text-purple-600 w-8 h-8 rounded-lg flex items-center justify-center mr-3 text-sm">
+                    <i class="fas fa-laptop-code"></i>
+                </span>
+                Projects
+            </h2>
+
+            <div class="space-y-6">
+                <!-- 프로젝트 1 -->
+                <div class="group relative border-l-4 border-indigo-500 pl-4 py-1 hover:bg-indigo-50/50 rounded-r-lg transition-colors duration-200">
+                    <div class="flex justify-between items-start flex-col sm:flex-row mb-1">
+                        <h3 class="text-lg font-bold text-gray-800">E-commerce 플랫폼 리뉴얼</h3>
+                        <span class="text-sm font-medium text-indigo-500 bg-indigo-50 px-2 py-0.5 rounded-full mt-1 sm:mt-0">2024</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">기존 쇼핑몰의 UI/UX를 개선하고 Next.js 도입으로 로딩 속도 40% 향상</p>
+                    <div class="flex gap-2">
+                        <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">Next.js</span>
+                        <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">TypeScript</span>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 2 -->
+                <div class="group relative border-l-4 border-pink-500 pl-4 py-1 hover:bg-pink-50/50 rounded-r-lg transition-colors duration-200">
+                    <div class="flex justify-between items-start flex-col sm:flex-row mb-1">
+                        <h3 class="text-lg font-bold text-gray-800">모바일 반응형 대시보드 개발</h3>
+                        <span class="text-sm font-medium text-pink-500 bg-pink-50 px-2 py-0.5 rounded-full mt-1 sm:mt-0">2023</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">관리자용 데이터 시각화 대시보드 제작, Chart.js 활용 및 반응형 레이아웃 구현</p>
+                    <div class="flex gap-2">
+                        <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">React</span>
+                        <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">Styled-components</span>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 3 -->
+                <div class="group relative border-l-4 border-green-500 pl-4 py-1 hover:bg-green-50/50 rounded-r-lg transition-colors duration-200">
+                    <div class="flex justify-between items-start flex-col sm:flex-row mb-1">
+                        <h3 class="text-lg font-bold text-gray-800">디자인 시스템 구축</h3>
+                        <span class="text-sm font-medium text-green-600 bg-green-50 px-2 py-0.5 rounded-full mt-1 sm:mt-0">2023</span>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">사내 공통 컴포넌트 라이브러리(Storybook) 제작으로 개발 생산성 증대</p>
+                    <div class="flex gap-2">
+                        <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">Storybook</span>
+                        <span class="text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded">Rollup</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. 연락처 정보 섹션 -->
+        <section class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl shadow-lg p-8 fade-in-up delay-400 text-white relative overflow-hidden">
+            <div class="relative z-10 text-center sm:text-left sm:flex sm:items-center sm:justify-between">
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">함께 일하고 싶으신가요?</h2>
+                    <p class="text-indigo-100 mb-6 sm:mb-0">새로운 프로젝트와 기회에 언제나 열려있습니다.</p>
+                </div>
+                <div class="flex flex-col gap-3 w-full sm:w-auto">
+                    <button onclick="copyEmail()" class="w-full sm:w-auto px-6 py-3 bg-white text-indigo-600 font-bold rounded-xl shadow-md hover:bg-indigo-50 transition-colors duration-300 flex items-center justify-center gap-2">
+                        <i class="fas fa-envelope"></i> 이메일 보내기
+                    </button>
+                    <div class="text-center sm:text-right text-xs text-indigo-200 opacity-80">
+                        seoyeon.kim@example.com
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 장식용 원 -->
+            <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-white opacity-10 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 bg-purple-300 opacity-20 rounded-full blur-2xl pointer-events-none"></div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-500 text-sm mt-12 mb-4">
+            <p>&copy; 2024 Kim Seoyeon. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- 토스트 메시지 (이메일 복사 알림) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-lg opacity-0 transition-opacity duration-300 pointer-events-none z-50 flex items-center gap-2">
+        <i class="fas fa-check-circle text-green-400"></i>
+        <span>이메일 주소가 복사되었습니다!</span>
+    </div>
+
+    <script>
+        // Tailwind 설정에 커스텀 애니메이션 추가
+        tailwind.config.theme.extend.animation = {
+            blob: "blob 7s infinite",
+        };
+        tailwind.config.theme.extend.keyframes = {
+            blob: {
+                "0%": { transform: "translate(0px, 0px) scale(1)" },
+                "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+                "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+                "100%": { transform: "translate(0px, 0px) scale(1)" },
+            },
+        };
+
+        // 이메일 복사 기능
+        function copyEmail() {
+            const email = "seoyeon.kim@example.com";
+            
+            // 임시 텍스트 영역을 만들어 복사 수행 (보안상 navigator.clipboard가 iframe에서 제한될 수 있음 대비)
+            const tempInput = document.createElement("input");
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showToast();
+        }
+
+        // 토스트 메시지 표시
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
